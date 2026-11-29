@@ -7,250 +7,254 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>The YC Field Guide · Vatsal Shah</title>
-<meta name="description" content="How I got into YC at 18, how to get the interview, and what YC founders learn after. A field guide.">
+<meta name="description" content="How I got into YC at 18, how to get the interview, and everything I learned inside the batch.">
 <meta property="og:title" content="The YC Field Guide">
-<meta property="og:description" content="How I got into YC at 18, how to get the interview, and what founders learn after.">
+<meta property="og:description" content="How I got into YC at 18, how to get the interview, and everything I learned inside the batch.">
 <style>
   :root {
-    --ink: #1d1d1f;
-    --ink-2: #424245;
-    --muted: #6e6e73;
-    --line: #d2d2d7;
-    --soft: #f5f5f7;
-    --white: #ffffff;
-    --night: #000000;
-    --orange: #f26522;
+    --ink: #1d1d1f; --ink-2: #424245; --muted: #6e6e73; --line: #d2d2d7; --soft: #f5f5f7;
+    --white: #ffffff; --night: #000000; --orange: #f26522;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
-  body { font-family: var(--font); color: var(--ink); background: var(--white); font-size: 17px; line-height: 1.47;
-         letter-spacing: -0.022em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 108px; }
+  body { font-family: var(--font); color: var(--ink); background: var(--white); font-size: 17px; line-height: 1.5;
+         letter-spacing: -0.02em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+  p { color: var(--ink-2); }
+  p + p { margin-top: 14px; }
 
-  /* nav */
-  .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.78); backdrop-filter: saturate(180%) blur(20px);
+  /* nav: brand row + swipeable chapter row */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(20px);
          -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.08); }
-  .nav .wrap { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .mark { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: -.01em; }
+  .nav .top { height: 48px; display: flex; align-items: center; justify-content: space-between; }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; text-decoration: none; }
   .mark i { width: 22px; height: 22px; border-radius: 5px; background: var(--orange); color: #fff; font-style: normal;
             font-weight: 700; font-size: 13px; display: grid; place-items: center; }
-  .nav ul { display: flex; gap: 24px; list-style: none; }
-  .nav ul a { font-size: 13px; color: var(--ink-2); text-decoration: none; }
-  .nav ul a:hover { color: var(--ink); }
+  .nav .by-top { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .chap { display: flex; gap: 8px; overflow-x: auto; padding: 0 22px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+          max-width: 980px; margin: 0 auto; scroll-snap-type: x proximity; }
+  .chap::-webkit-scrollbar { display: none; }
+  .chap a { flex: 0 0 auto; font-size: 13px; padding: 7px 13px; border-radius: 980px; background: var(--soft); color: var(--ink-2);
+            text-decoration: none; white-space: nowrap; scroll-snap-align: start; }
+  .chap a:hover { background: #e8e8ed; }
 
   /* hero */
-  .hero { text-align: center; padding: 104px 0 88px; }
-  .eyebrow { font-size: 17px; font-weight: 600; color: var(--orange); margin-bottom: 10px; letter-spacing: -.01em; }
+  .hero { text-align: center; padding: 88px 0 80px; }
+  .eyebrow { font-size: 17px; font-weight: 600; color: var(--orange); margin-bottom: 10px; }
   h1 { font-size: clamp(40px, 8vw, 80px); line-height: 1.05; font-weight: 700; letter-spacing: -.035em; }
-  .hero p.sub { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.38; color: var(--muted); max-width: 680px; margin: 22px auto 0; letter-spacing: -.02em; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 36px; }
-  .chip { font-size: 14px; padding: 9px 16px; border-radius: 980px; background: var(--soft); color: var(--ink-2); text-decoration: none; }
-  .chip:hover { background: #e8e8ed; }
-  .by { margin-top: 44px; display: inline-flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .hero p.sub { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.38; color: var(--muted); max-width: 680px; margin: 20px auto 0; }
+  .by { margin-top: 32px; font-size: 14px; color: var(--muted); }
   .by b { color: var(--ink); font-weight: 600; }
+  .toc { margin: 40px auto 0; max-width: 640px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .toc a { background: var(--soft); border-radius: 16px; padding: 14px 16px; text-decoration: none; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .toc a span { display: block; font-size: 12px; font-weight: 600; color: var(--orange); margin-bottom: 3px; letter-spacing: .02em; }
 
   /* sections */
-  section { padding: 96px 0; }
+  section { padding: 88px 0; }
   .soft { background: var(--soft); }
   .night { background: var(--night); color: #f5f5f7; }
-  .kicker { font-size: 14px; font-weight: 600; color: var(--orange); letter-spacing: .02em; text-transform: uppercase; margin-bottom: 12px; }
-  h2 { font-size: clamp(36px, 5.6vw, 56px); line-height: 1.07; font-weight: 700; letter-spacing: -.03em; max-width: 820px; }
-  .lead { font-size: clamp(19px, 2.2vw, 21px); line-height: 1.45; color: var(--muted); max-width: 720px; margin-top: 18px; }
-  .night .lead { color: #a1a1a6; }
-  p { color: var(--ink-2); }
   .night p { color: #d2d2d7; }
+  .kicker { font-size: 13px; font-weight: 600; color: var(--orange); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: clamp(32px, 5.6vw, 56px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; max-width: 840px; }
+  h3.sub { font-size: clamp(22px, 3vw, 28px); line-height: 1.2; font-weight: 700; letter-spacing: -.025em; margin: 56px 0 14px; }
+  .lead { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.45; color: var(--muted); max-width: 720px; margin-top: 16px; }
+  .night .lead { color: #a1a1a6; }
+  .src { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .night .src { color: #86868b; }
 
-  .grid { display: grid; gap: 18px; margin-top: 48px; }
+  .grid { display: grid; gap: 16px; margin-top: 40px; }
   .g2 { grid-template-columns: repeat(2, 1fr); }
   .g3 { grid-template-columns: repeat(3, 1fr); }
-  .card { background: var(--white); border-radius: 22px; padding: 30px 28px 32px; }
+  .card { border-radius: 22px; padding: 28px 26px 30px; background: var(--soft); }
   .soft .card { background: var(--white); }
-  section:not(.soft):not(.night) .card { background: var(--soft); }
   .night .card { background: #161617; }
-  .card .n { font-size: 13px; font-weight: 600; color: var(--orange); margin-bottom: 14px; letter-spacing: .02em; }
-  .card h3 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin-bottom: 10px; }
-  .night .card h3 { color: #f5f5f7; }
+  .card .n { font-size: 12px; font-weight: 600; color: var(--orange); margin-bottom: 12px; letter-spacing: .03em; text-transform: uppercase; }
+  .card h4 { font-size: 21px; line-height: 1.22; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+  .night .card h4 { color: #f5f5f7; }
   .card p { font-size: 16px; line-height: 1.5; }
 
-  /* path timeline */
-  .path { margin-top: 56px; display: grid; gap: 0; border-left: 2px solid var(--line); }
-  .step { position: relative; padding: 0 0 40px 34px; }
+  /* timeline */
+  .path { margin-top: 48px; border-left: 2px solid var(--line); }
+  .night .path { border-left-color: #2c2c2e; }
+  .step { position: relative; padding: 0 0 36px 30px; }
   .step:last-child { padding-bottom: 0; }
-  .step::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%;
+  .step::before { content: ""; position: absolute; left: -8px; top: 5px; width: 14px; height: 14px; border-radius: 50%;
                   background: var(--white); border: 2px solid var(--orange); }
-  .step .when { font-size: 13px; font-weight: 600; color: var(--orange); letter-spacing: .02em; text-transform: uppercase; }
-  .step h3 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 8px; }
-  .step p { max-width: 640px; }
+  .soft .step::before { background: var(--soft); }
+  .night .step::before { background: #000; }
   .step:last-child::before { background: var(--orange); }
+  .step .when { font-size: 12px; font-weight: 600; color: var(--orange); letter-spacing: .03em; text-transform: uppercase; }
+  .step h4 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 6px; line-height: 1.22; }
+  .night .step h4 { color: #f5f5f7; }
+  .step p { max-width: 660px; }
 
-  /* quotes and bands */
-  .pull { font-size: clamp(26px, 3.8vw, 40px); line-height: 1.18; font-weight: 600; letter-spacing: -.025em; max-width: 860px; }
+  /* quotes */
+  .pull { font-size: clamp(24px, 3.8vw, 40px); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; max-width: 860px; }
   .pull em { font-style: normal; color: var(--orange); }
-  .cite { margin-top: 18px; font-size: 15px; color: var(--muted); }
-  .band { text-align: center; padding: 112px 0; }
+  .cite { margin-top: 16px; font-size: 15px; color: var(--muted); }
+  .band { text-align: center; padding: 104px 0; }
   .band .pull { margin: 0 auto; }
+  .quote { border-left: 3px solid var(--orange); padding: 4px 0 4px 20px; margin: 28px 0; }
+  .quote p { font-size: clamp(19px, 2.4vw, 23px); line-height: 1.38; font-weight: 600; color: var(--ink); letter-spacing: -.02em; }
+  .night .quote p { color: #f5f5f7; }
+  .quote span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 
-  .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; margin-top: 48px; align-items: start; }
-  .split p + p { margin-top: 16px; }
+  .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 52px; margin-top: 40px; align-items: start; }
   .list { list-style: none; }
-  .list li { padding: 18px 0; border-top: 1px solid var(--line); }
+  .list li { padding: 16px 0; border-top: 1px solid var(--line); }
   .list li:first-child { border-top: 0; padding-top: 0; }
   .night .list li { border-top-color: #2c2c2e; }
-  .list b { display: block; font-size: 17px; color: var(--ink); margin-bottom: 4px; letter-spacing: -.015em; }
+  .list b { display: block; font-size: 17px; color: var(--ink); margin-bottom: 3px; letter-spacing: -.015em; }
   .night .list b { color: #f5f5f7; }
   .list span { font-size: 16px; color: var(--muted); }
   .night .list span { color: #a1a1a6; }
 
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
-  .stat .big { font-size: clamp(44px, 6vw, 64px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--orange); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .stat { border-radius: 22px; padding: 26px; background: var(--soft); }
+  .night .stat { background: #161617; }
+  .stat .big { font-size: clamp(40px, 6vw, 60px); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--orange); }
   .stat p { margin-top: 10px; font-size: 15px; }
 
-  .ref { counter-reset: r; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
-  .ref div { counter-increment: r; background: var(--white); border-radius: 18px; padding: 20px 22px; font-size: 16px; font-weight: 500;
-             color: var(--ink); line-height: 1.35; }
-  .ref div::before { content: counter(r, decimal-leading-zero); display: block; font-size: 12px; font-weight: 600; color: var(--orange); margin-bottom: 8px; }
+  .callout { border-radius: 22px; padding: 30px 28px; background: #fff4ec; margin-top: 40px; }
+  .callout h4 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
 
-  .cta { text-align: center; padding: 112px 0 120px; }
-  .btn { display: inline-block; margin-top: 30px; background: var(--orange); color: #fff; text-decoration: none; font-size: 17px;
-         padding: 13px 26px; border-radius: 980px; font-weight: 500; letter-spacing: -.01em; }
-  .btn:hover { filter: brightness(1.06); }
-  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 12px; color: var(--muted); }
-  footer p { color: var(--muted); max-width: 720px; line-height: 1.5; }
+  .ref { counter-reset: r; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+  .ref div { counter-increment: r; background: var(--white); border-radius: 18px; padding: 18px 20px; font-size: 16px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+  .ref div::before { content: counter(r, decimal-leading-zero); display: block; font-size: 12px; font-weight: 600; color: var(--orange); margin-bottom: 6px; }
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .cta { text-align: center; padding: 104px 0 112px; }
+  .cta h2 { margin: 0 auto; }
+  .cta .lead { margin-left: auto; margin-right: auto; }
+  .btn { display: inline-block; margin-top: 28px; background: var(--orange); color: #fff; text-decoration: none; font-size: 17px;
+         padding: 14px 26px; border-radius: 980px; font-weight: 500; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 calc(40px + env(safe-area-inset-bottom)); font-size: 12px; }
+  footer p { color: var(--muted); max-width: 720px; line-height: 1.5; font-size: 12px; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
   @media (max-width: 860px) {
     .g3, .ref { grid-template-columns: 1fr 1fr; }
-    .split { grid-template-columns: 1fr; gap: 32px; }
-    .nav ul { display: none; }
+    .split { grid-template-columns: 1fr; gap: 28px; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; }
   }
   @media (max-width: 600px) {
     body { font-size: 16px; }
-    section { padding: 72px 0; }
-    .hero { padding: 72px 0 64px; }
-    .g2, .g3, .stats { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .hero { padding: 56px 0 56px; }
+    .g2, .g3 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; gap: 10px; }
+    .stat { padding: 20px 22px; display: flex; align-items: baseline; gap: 14px; }
+    .stat .big { font-size: 38px; flex: 0 0 auto; }
+    .stat p { margin-top: 0; }
     .ref { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ref div { font-size: 15px; padding: 16px 16px; border-radius: 16px; }
-    .card { padding: 26px 22px 28px; }
-    .band, .cta { padding: 84px 0; }
+    .ref div { font-size: 15px; padding: 15px; border-radius: 16px; }
+    .toc { grid-template-columns: 1fr; }
+    .card { padding: 22px 20px 24px; border-radius: 20px; }
+    .card h4 { font-size: 19px; }
+    .step h4 { font-size: 20px; }
+    h3.sub { margin-top: 44px; }
+    .band, .cta { padding: 76px 0; }
+    .callout { padding: 24px 20px; }
+    .nav .by-top { display: none; }
   }
 </style>
 </head>
 <body>
 
 <nav class="nav">
-  <div class="wrap">
+  <div class="wrap top">
     <a class="mark" href="#top"><i>Y</i>The YC Field Guide</a>
-    <ul>
-      <li><a href="#path">My path</a></li>
-      <li><a href="#interview">The interview</a></li>
-      <li><a href="#apply">Applying</a></li>
-      <li><a href="#launch">Launch</a></li>
-      <li><a href="#build">Building</a></li>
-      <li><a href="#reference">Cheat sheet</a></li>
-    </ul>
+    <a class="by-top" href="https://instagram.com/vatsal.returns" target="_blank" rel="noopener">@vatsal.returns</a>
+  </div>
+  <div class="chap">
+    <a href="#path">My path</a><a href="#interview">Get the interview</a><a href="#apply">Application</a>
+    <a href="#chesky">Brian Chesky</a><a href="#altman">Sam Altman</a><a href="#batch">Inside the batch</a>
+    <a href="#sales">Sales</a><a href="#ai">Building with AI</a><a href="#summit">AI Summit</a><a href="#long">Long game</a><a href="#reference">Cheat sheet</a>
   </div>
 </nav>
 
 <header class="hero wrap" id="top">
   <div class="eyebrow">For everyone who commented</div>
   <h1>The YC Field Guide.</h1>
-  <p class="sub">How I got into Y Combinator at 18, how to actually get the interview, and what founders learn after they get in.</p>
-  <div class="chips">
-    <a class="chip" href="#path">How I got in at 18</a>
-    <a class="chip" href="#interview">Getting the interview</a>
-    <a class="chip" href="#apply">The application</a>
-    <a class="chip" href="#reference">15-point cheat sheet</a>
-  </div>
+  <p class="sub">How I got into Y Combinator at 18, how to actually get the interview, and everything I took notes on inside the batch.</p>
   <div class="by">by <b>Vatsal Shah</b> · <a href="https://instagram.com/vatsal.returns" target="_blank" rel="noopener">@vatsal.returns</a></div>
+  <div class="toc">
+    <a href="#path"><span>Part 1</span>How I got in at 18</a>
+    <a href="#interview"><span>Part 2</span>How to get the interview</a>
+    <a href="#chesky"><span>Part 4</span>Brian Chesky's Airbnb story</a>
+    <a href="#altman"><span>Part 5</span>Sam Altman's talk</a>
+  </div>
 </header>
 
+<!-- 1 -->
 <section class="soft" id="path">
   <div class="wrap">
-    <div class="kicker">Part one · My path</div>
+    <div class="kicker">Part 1 · My path</div>
     <h2>YC at 18. It started at 17, with one email.</h2>
     <p class="lead">I worked at a startup in the Bay Area before I even went to college. None of it needed permission. Here is the order it happened in.</p>
     <div class="path">
-      <div class="step reveal">
-        <div class="when">17 · Still in high school</div>
-        <h3>A cold email to TwinMind</h3>
-        <p>My first internship came from reaching out to Daniel George at TwinMind. I had no real experience and hadn't even finished high school. I knew him from a summer program I did earlier, so I put myself out there and asked.</p>
-      </div>
-      <div class="step reveal">
-        <div class="when">The Bay Area</div>
-        <h3>Exposure before college</h3>
-        <p>That internship put me in the Bay Area before I came to Michigan. I worked at a startup there before college and met a lot of founders, which is where most of my long-term connections came from.</p>
-      </div>
-      <div class="step reveal">
-        <div class="when">LinkedIn and your network</div>
-        <h3>Friends, not acquaintances</h3>
-        <p>I connected with students from other universities on LinkedIn and kept building those relationships. Don't open with an ask in DMs. Learn about what people are building first. If you're pushy about a job, you'll get ghosted.</p>
-      </div>
-      <div class="step reveal">
-        <div class="when">Hackathons</div>
-        <h3>Built with them at Carnegie Mellon</h3>
-        <p>I did a hackathon at Carnegie Mellon with friends from those other universities. That team turned into the startup I got into YC with.</p>
-      </div>
-      <div class="step reveal">
-        <div class="when">Open source and building in public</div>
-        <h3>Build to learn, then share it</h3>
-        <p>I contributed to open source, built a lot of different tools, and posted about them on social media. Don't build for the sake of doing a startup. Build to learn and expand what you know. Take courses online, start creating tools and projects, and don't wait for someone else to give you permission.</p>
-      </div>
-      <div class="step reveal">
-        <div class="when">18</div>
-        <h3>Into Y Combinator</h3>
-        <p>Every step above made the next one possible. The network, the projects and the team all came before the application.</p>
-      </div>
+      <div class="step reveal"><div class="when">17 · Still in high school</div><h4>A cold email to TwinMind</h4>
+        <p>My first internship came from reaching out to Daniel George at TwinMind. I had no real experience and hadn't even finished high school. I knew him from a summer program I did earlier, so I put myself out there and asked.</p></div>
+      <div class="step reveal"><div class="when">The Bay Area</div><h4>Exposure before college</h4>
+        <p>That internship put me in the Bay Area before I came to Michigan. I worked at a startup there before college and met a lot of founders, which is where most of my long-term connections came from.</p></div>
+      <div class="step reveal"><div class="when">LinkedIn and your network</div><h4>Friends, not acquaintances</h4>
+        <p>I connected with students from other universities on LinkedIn and kept building those relationships. Don't open with an ask in DMs. Learn about what people are building first. If you're pushy about a job, you'll get ghosted.</p></div>
+      <div class="step reveal"><div class="when">Hackathons</div><h4>Built with them at Carnegie Mellon</h4>
+        <p>I did a hackathon at Carnegie Mellon with friends from those other universities. That team turned into the startup I got into YC with.</p></div>
+      <div class="step reveal"><div class="when">Open source and building in public</div><h4>Build to learn, then share it</h4>
+        <p>I contributed to open source, built a lot of different tools, and posted about them on social media. Don't build for the sake of doing a startup. Build to learn and expand what you know. Take courses online, start creating tools and projects, and don't wait for someone else to give you permission.</p></div>
+      <div class="step reveal"><div class="when">18</div><h4>Into Y Combinator</h4>
+        <p>Every step above made the next one possible. The network, the projects and the team all came before the application.</p></div>
     </div>
   </div>
 </section>
 
+<!-- 2 -->
 <section id="interview">
   <div class="wrap">
-    <div class="kicker">Part two · Most asked question</div>
+    <div class="kicker">Part 2 · Most asked question</div>
     <h2>How do you even get the YC interview?</h2>
     <p class="lead">Everyone asks about the interview. The real work happens before you apply. Here's what I'd focus on.</p>
     <div class="grid g3">
-      <div class="card reveal"><div class="n">01</div><h3>Make real progress</h3><p>Prioritize making a lot of progress on the project you have. Many people come up with a project and apply. That isn't enough.</p></div>
-      <div class="card reveal"><div class="n">02</div><h3>Paying customers, not sign-ups</h3><p>Lots of people sign up for a free trial. That doesn't show willingness to pay, or whether the product is actually viable. Paying customers do.</p></div>
-      <div class="card reveal"><div class="n">03</div><h3>Test the market, fast</h3><p>Your goal is to find out whether there's a market as soon as possible. Be critical. It's okay to pivot; many successful companies pivoted several times.</p></div>
-      <div class="card reveal"><div class="n">04</div><h3>Don't optimize for YC</h3><p>They can tell when you're being honest on an application and when you aren't. Optimize for the company, not for getting in.</p></div>
-      <div class="card reveal"><div class="n">05</div><h3>Progress, connections, product</h3><p>Make the most progress you can, build connections, and actually build the product.</p></div>
-      <div class="card reveal"><div class="n">06</div><h3>Know who you're selling to</h3><p>With AI, building has become cheaper. So don't get stuck spending months on something no one wants. Know your buyer first.</p></div>
+      <div class="card reveal"><div class="n">01</div><h4>Make real progress</h4><p>Prioritize making a lot of progress on the project you have. Many people come up with a project and apply. That isn't enough.</p></div>
+      <div class="card reveal"><div class="n">02</div><h4>Paying customers, not sign-ups</h4><p>Lots of people sign up for a free trial. That doesn't show willingness to pay, or whether the product is actually viable. Paying customers do.</p></div>
+      <div class="card reveal"><div class="n">03</div><h4>Test the market, fast</h4><p>Find out whether there's a market as soon as possible. Be critical. It's okay to pivot; many successful companies pivoted several times.</p></div>
+      <div class="card reveal"><div class="n">04</div><h4>Don't optimize for YC</h4><p>They can tell when you're being honest on an application and when you aren't. Optimize for the company, not for getting in.</p></div>
+      <div class="card reveal"><div class="n">05</div><h4>Progress, connections, product</h4><p>Make the most progress you can, build connections, and actually build the product.</p></div>
+      <div class="card reveal"><div class="n">06</div><h4>Know who you're selling to</h4><p>With AI, building has become cheaper. Don't get stuck spending months on something no one wants. Know your buyer first.</p></div>
     </div>
   </div>
 </section>
 
-<section class="night band">
-  <div class="wrap">
-    <p class="pull">“It is better to have <em>100 people</em> who love you than a million people who sort of like you.”</p>
-    <p class="cite">Paul Buchheit, as shared by Paul Graham</p>
-  </div>
-</section>
-
+<!-- 3 -->
 <section class="soft" id="apply">
   <div class="wrap">
-    <div class="kicker">Part three · The application</div>
+    <div class="kicker">Part 3 · The application and interview</div>
     <h2>Tell the truth, in detail.</h2>
-    <p class="lead">Partners read thousands of applications. What stands out is specificity: detail only someone who lived the problem could write.</p>
+    <p class="lead">Partners read thousands of applications. They've seen every optimistic projection and every buzzword. What stands out is specificity: detail only someone who lived the problem could write.</p>
     <div class="grid g3">
-      <div class="card reveal"><div class="n">Signal 1</div><h3>Founder-market fit</h3><p>Why you, not just why now. The best answers make a reader think "of course this person is building this."</p></div>
-      <div class="card reveal"><div class="n">Signal 2</div><h3>Specific, not inspiring</h3><p>"We want to transform how people work" says nothing. "Three customers pay us monthly to replace a full-time hire" says everything.</p></div>
-      <div class="card reveal"><div class="n">Signal 3</div><h3>Apply when you're ready</h3><p>The strongest applications come from founders who tried things, learned, and can explain what changed. Hasty isn't the same as urgent.</p></div>
+      <div class="card reveal"><div class="n">Signal 1</div><h4>Founder-market fit</h4><p>Why you, not just why now. The strongest applications make the reader think "of course this person is building this." Years doing the manual version of the work you now automate is fit you can feel in one sentence.</p></div>
+      <div class="card reveal"><div class="n">Signal 2</div><h4>Specific, not inspiring</h4><p>"We want to transform how people work" tells the reader nothing. "Three customers pay us monthly, and each one used to pay a person to do this job" tells them everything. Evidence is rare, which is why it stands out.</p></div>
+      <div class="card reveal"><div class="n">Signal 3</div><h4>Apply when you're ready</h4><p>A rushed application signals you don't yet know what you don't know. The best come from founders who tried things, learned, and can explain what changed. Hasty isn't the same as urgent.</p></div>
+    </div>
+    <div class="callout reveal">
+      <h4>The co-founder question matters most.</h4>
+      <p>Expect: how long have you known each other, and how did you meet? The answer that hurts: "We met recently and both wanted to start a company." The answer that helps: "We became real friends first and stress-tested the relationship before we bet on it." Make friends first. Then build together.</p>
     </div>
     <div class="split">
       <div>
-        <h3 style="font-size:28px;letter-spacing:-.025em;margin-bottom:14px;">The co-founder question matters most.</h3>
-        <p>Expect: how long have you known each other, and how did you meet? "We met recently and both wanted to start a company" hurts. "We became real friends first and stress-tested it before betting on it" helps.</p>
-        <p>The interview is short and fast, with rapid questions. Know your numbers cold: the exact figure, why it's that figure, and what you're doing to move it. Practice with a friend who will push hard.</p>
+        <h3 class="sub" style="margin-top:0">The interview is short and fast.</h3>
+        <p>Partners fire rapid questions to see who you are when the polish comes off, not to trick you.</p>
+        <p>Know your numbers cold. Not "around 30 percent", but the exact figure, why it's that figure, and what you're doing to move it. Vague answers are forgettable; precise ones stick.</p>
+        <p>Practice with a friend who will push hard. Airbnb's founders did this before their interview. Learn how you think under pressure before it matters.</p>
       </div>
       <ul class="list">
         <li><b>Lead with what exists</b><span>Customers, revenue and product first. Vision after proof.</span></li>
-        <li><b>Have a clear insight</b><span>What do you know that others don't, from direct observation?</span></li>
+        <li><b>Have a clear insight</b><span>What do you know that others don't? Paul Graham asked Airbnb exactly this.</span></li>
         <li><b>Explain pivots briefly</b><span>Say what changed and what you learned, then move on.</span></li>
         <li><b>Be direct about uncertainty</b><span>"I don't know yet, and here's how we'll find out" beats a hedge.</span></li>
       </ul>
@@ -258,46 +262,194 @@
   </div>
 </section>
 
-<section id="launch">
+<!-- 4 -->
+<section class="night" id="chesky">
   <div class="wrap">
-    <div class="kicker">Part four · Launch</div>
-    <h2>Perfect is the enemy of shipped.</h2>
-    <p class="lead">The most common regret at the end of a batch is the same: waiting too long to launch.</p>
+    <div class="kicker">Part 4 · Batch opening talk</div>
+    <h2>Brian Chesky: from three airbeds to a $100B company.</h2>
+    <p class="lead">The Airbnb co-founder opened our batch with the whole story. These are my notes.</p>
+    <div class="path">
+      <div class="step reveal"><div class="when">Before Airbnb</div><h4>An art student with no tech background</h4>
+        <p>Brian grew up in upstate New York; his parents are social workers. He studied industrial design at RISD and met Joe Gebbia there. After school he designed products at a small firm for about $40K a year and saw the same cubicle for the next 40 years.</p></div>
+      <div class="step reveal"><div class="when">2007</div><h4>Rent was due, so they rented out airbeds</h4>
+        <p>He moved to San Francisco with about $1,000 and a Honda Civic. Rent of $1,150 was due during a design conference weekend, so they put out Joe's three camping airbeds, built a website in three days, and three guests paid the rent. The lesson: strangers aren't so strange. Nate Blecharczyk joined as the third co-founder.</p></div>
+      <div class="step reveal"><div class="when">2008</div><h4>Launch, launch, launch</h4>
+        <p>South by Southwest got two bookings, and one was Brian. The Democratic National Convention got 80 to 100 bookings, then it went back to zero. They had $40K of credit card debt and no investor interest.</p></div>
+      <div class="step reveal"><div class="when">The cereal</div><h4>Obama O's and Cap'n McCain's</h4>
+        <p>They designed election cereal boxes and made about $30K from cereal versus roughly $800 from airbeds, which technically made them a breakfast company. They lived on leftover cereal for a month.</p></div>
+      <div class="step reveal"><div class="when">2009 · Y Combinator</div><h4>"If people will pay $40 for $4 cereal…"</h4>
+        <p>They applied the day after the deadline. Paul Graham's takeaway from the cereal: if you can get people to pay $40 for a $4 box of cereal, maybe you can get strangers to stay with each other. They made a pact to be the most intense founders in the batch.</p></div>
+      <div class="step reveal"><div class="when">During YC</div><h4>Go to your users</h4>
+        <p>PG's advice: it's better to have 100 people who love you than a million who sort of like you, and do things that don't scale. Their users were in New York, so they went door to door, photographed apartments themselves and delivered checks to hosts from a backpack. Goal: ramen profitable at $1,000 a week.</p></div>
+      <div class="step reveal"><div class="when">Scaling</div><h4>Hire like it sets the next decade</h4>
+        <p>Sequoia saw a $40B vacation-rental market and invested $600K at a $3M post-money valuation. Brian's hiring test: would you hire ten more people like this one? Spend up to half your time on hiring; the first ten employees set the trajectory for the next 10 to 20 years.</p></div>
+      <div class="step reveal"><div class="when">Hypergrowth</div><h4>"Today's poster boy is tomorrow's piñata"</h4>
+        <p>Jeff Bezos warned him. A trashed home turned into #RIPAirbnb. As the company grew he delegated to executives who wanted autonomy, and Airbnb became divisional, bureaucratic and slow.</p></div>
+      <div class="step reveal"><div class="when">2020</div><h4>Founder mode, then the IPO</h4>
+        <p>COVID hit travel almost overnight. Brian cut costs line by line, simplified the product like Apple, and ran the company in founder mode: the CEO as chief product and brand officer, one roadmap, small elite teams, no pure managers. Airbnb went public in December 2020 and was worth about $100B by the end of the first day.</p></div>
+    </div>
+    <h3 class="sub" style="color:#f5f5f7">What he told founders</h3>
+    <div class="grid g3">
+      <div class="card reveal"><div class="n">Co-founders</div><h4>The #1 predictor of success</h4><p>He and his co-founders have had a weekly call for 17 years with no major fights. Never try to win the argument.</p></div>
+      <div class="card reveal"><div class="n">Loneliness</div><h4>The hardest part isn't operational</h4><p>Loneliness was harder than the rejections or the crises. Build your support system early, and protect sleep.</p></div>
+      <div class="card reveal"><div class="n">Investors</div><h4>+1, 0 or −10</h4><p>Board members are a +1, a 0 or a −10. Avoid the −10s at all costs. Pick quality over valuation.</p></div>
+      <div class="card reveal"><div class="n">Leadership</div><h4>Set the pace, not just the vision</h4><p>Partner with your team instead of only delegating. Stay close to the product and the brand. Don't apologize for how you want to run your company.</p></div>
+      <div class="card reveal"><div class="n">Talent</div><h4>Reach for the very best</h4><p>Hire people so good they make everyone around them better. That's the standard you set every single day.</p></div>
+      <div class="card reveal"><div class="n">AI</div><h4>Models are jet engines</h4><p>Applications are the airplanes. He compared this moment to the internet and mobile: only a couple of the top App Store apps were AI-native when he spoke.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="altman">
+  <div class="wrap">
+    <div class="kicker">Part 5 · Sam Altman's talk to the batch</div>
+    <h2>Sam Altman on OpenAI, and what it means for founders.</h2>
+    <p class="lead">Sam spoke to our batch about the early years of OpenAI, the scaling laws and where the opportunities are now.</p>
     <div class="split">
       <div>
-        <p>Airbnb launched three times before it took off. The first two barely registered. The third, during the 2008 Democratic National Convention, came after the founders pitched every blogger and reporter they could reach.</p>
-        <p>The lesson isn't that one launch worked. It's that they kept launching and kept learning.</p>
+        <h3 class="sub" style="margin-top:0">The early years were brutal.</h3>
+        <p>Neural networks started working around 2012, but most experts had "smart reasons" scaling wouldn't get anywhere. OpenAI recruited about 25 of the roughly 30 people in the world who believed in it.</p>
+        <p>In 2016 there was no product, no business model and no revenue path. They wrote papers and trained agents to play Dota 2. The YC partners were the only people not surprised by how badly it was going.</p>
+        <p>GPT-1 was unimpressive. GPT-2 was the first "interesting" result. For GPT-3 they bet most of the company's compute and people quit over it. ChatGPT launched six to seven years after they started.</p>
+        <div class="quote reveal"><p>Look for ideas that would torch your career if you openly supported them. That's a strong signal.</p><span>My notes from Sam's talk</span></div>
       </div>
       <ul class="list">
-        <li><b>Launch more than once</b><span>Treat launches as a series, not an event.</span></li>
-        <li><b>Get paid early</b><span>Two paying customers is a different company than two interested people.</span></li>
-        <li><b>Say the most interesting true thing first</b><span>Don't hedge your opener. Proof of effort beats polish.</span></li>
-        <li><b>Go to your users</b><span>Sit with them and watch them work. You'll learn more than in thirty calls.</span></li>
+        <li><b>Scaling laws</b><span>The most important discovery in OpenAI's history: you can predict a model's intelligence from the compute, data and parameters you put in.</span></li>
+        <li><b>Right market beats everything</b><span>"If you were in the right market, growth would be easy." Market plus product trumps the rest.</span></li>
+        <li><b>The capability overhang</b><span>Today's models can do far more than most people use them for. That gap is the opportunity for founders.</span></li>
+        <li><b>Don't rebuild ChatGPT</b><span>Build novel applications on top of the platform instead of copying the assistant.</span></li>
+        <li><b>Contrarian talent</b><span>Being contrarian was OpenAI's recruiting edge: it was the only home for the true believers.</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="night" id="build">
+<section class="night band">
   <div class="wrap">
-    <div class="kicker">Part five · Building the company</div>
-    <h2>Price to the value you replace.</h2>
-    <p class="lead">AI products can be priced against the cost of the work they replace, not small improvements. That changes the math.</p>
+    <p class="pull">“It is better to have <em>100 people</em> who love you than a million people who sort of like you.”</p>
+    <p class="cite">Paul Graham's advice to Airbnb, as Brian Chesky told it</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="soft" id="batch">
+  <div class="wrap">
+    <div class="kicker">Part 6 · Inside the batch</div>
+    <h2>What the partners tell you on day one.</h2>
+    <p class="lead">Advice from our batch kickoff, the partner dinners and group office hours.</p>
     <div class="grid g3">
-      <div class="card reveal"><div class="n">Pricing</div><h3>Charge more than feels comfortable</h3><p>Founders underprice because they want adoption. Higher prices often produce stronger customers. Keep early contracts short.</p></div>
-      <div class="card reveal"><div class="n">Product</div><h3>One use case, deeply</h3><p>Master one workflow so completely customers can't imagine going back. Then expand.</p></div>
-      <div class="card reveal"><div class="n">Team</div><h3>Hire slowly</h3><p>Your first ten set the ceiling. For each candidate, ask whether you'd want ten more like them.</p></div>
-      <div class="card reveal"><div class="n">Leadership</div><h3>Stay in the product</h3><p>The CEO is the chief product officer. Delegating too much too fast is how founders lose their own company.</p></div>
-      <div class="card reveal"><div class="n">Quality</div><h3>Evaluations first</h3><p>Define what a great answer looks like, write test cases, and iterate until you pass. Add every real failure to the suite.</p></div>
-      <div class="card reveal"><div class="n">The long game</div><h3>Plan for ten years</h3><p>Your co-founder relationship is the constant. Don't try to win every argument; stay relational, not transactional.</p></div>
+      <div class="card reveal"><div class="n">Focus</div><h4>Three things only</h4><p>Build the product, talk to users, and take care of yourself (exercise counts). Live with your co-founders and get moving immediately.</p></div>
+      <div class="card reveal"><div class="n">Launch</div><h4>The #1 regret: launching late</h4><p>At the end of every batch the most common regret is waiting too long. Launch early, and launch more than once.</p></div>
+      <div class="card reveal"><div class="n">Fundraising</div><h4>No early investor meetings</h4><p>Deflect politely: "Thanks for reaching out, I'm heads down on product, let's meet after Demo Day." Then compress every meeting into one or two weeks for leverage.</p></div>
+      <div class="card reveal"><div class="n">Investor tactics</div><h4>Spot the playbook</h4><p>"Just coffee", "relationship building" and fake urgency are common ways investors try to get in early. Don't fall for it.</p></div>
+      <div class="card reveal"><div class="n">Network</div><h4>The YC network is the moat</h4><p>One founder's servers crashed with over a thousand users waiting. He emailed fifty YC companies, and an expert showed up within the hour and fixed it. Founders help without expecting anything back.</p></div>
+      <div class="card reveal"><div class="n">Time</div><h4>Be ruthless with your time</h4><p>Skip non-essential events. Use dinners to practice your pitch and find people with the skills you need, not just to socialize.</p></div>
+      <div class="card reveal"><div class="n">Goals</div><h4>Two-week goals, out loud</h4><p>Group office hours run on a public goal every two weeks: hit or missed, new goal, main blocker. Ambitious revenue targets for Demo Day.</p></div>
+      <div class="card reveal"><div class="n">Scope</div><h4>Narrow, don't hire</h4><p>When you're stuck on capacity, scope the product down rather than adding people. Partners advised against hiring interns during the batch.</p></div>
+      <div class="card reveal"><div class="n">Distribution</div><h4>Become the voice of your market</h4><p>Get professional at LinkedIn prospecting, and become an influencer for your specific industry, not generic founder content. Batchmates upvote each other's launches.</p></div>
+    </div>
+    <h3 class="sub">The value × frequency test</h3>
+    <div class="grid g2">
+      <div class="card reveal"><div class="n">Best</div><h4>High value, high frequency</h4><p>Everyone wants this quadrant.</p></div>
+      <div class="card reveal"><div class="n">Viable</div><h4>High value, low frequency</h4><p>Still works, like a product people pay for once a year.</p></div>
+      <div class="card reveal"><div class="n">Buildable</div><h4>Low value, high frequency</h4><p>Can work; the relationship deepens over time.</p></div>
+      <div class="card reveal"><div class="n">Avoid</div><h4>Low value, low frequency</h4><p>Don't build here.</p></div>
     </div>
   </div>
 </section>
 
+<!-- 7 -->
+<section id="sales">
+  <div class="wrap">
+    <div class="kicker">Part 7 · Sales</div>
+    <h2>Zero to $50K during the batch.</h2>
+    <p class="lead">A founder from the previous batch walked us through how they went from zero to $50K during their batch.</p>
+    <div class="split">
+      <div>
+        <h3 class="sub" style="margin-top:0">Warm beats cold. Conferences beat everything.</h3>
+        <p>Search your network for second- and third-degree connections first, and use the YC network; founders take meetings from founders.</p>
+        <p>Ranked by success rate: conferences, cold calls, email, then LinkedIn messages. Go to at least one conference during the batch. Get the attendee list (sponsor, pay, ask the organizers or find attendees on social), pre-book lunches with five to ten high-fit companies, and skip the talks. It's a sales venue.</p>
+      </div>
+      <ul class="list">
+        <li><b>Five lines, max</b><span>Short, targeted to one real pain point. Not fake personalization.</span></li>
+        <li><b>Lead with social proof</b><span>"Backed by the investors of Airbnb and DoorDash" lands harder than "YC" with industries that don't know YC.</span></li>
+        <li><b>The goal is a call</b><span>Don't sell the product or get technical in the first email.</span></li>
+        <li><b>Don't automate spam</b><span>Mass AI-written campaigns are obvious. Don't scale before it works.</span></li>
+        <li><b>Write like a friend</b><span>One founder sent 150 cold emails, got two replies, and one became a seven-figure customer.</span></li>
+      </ul>
+    </div>
+    <div class="callout reveal">
+      <h4>The sandwich approach for big companies</h4>
+      <p>Sell to the very top (the people who own the P&amp;L and want 90-day processes done in 3 days) and the very bottom (the users who hate their legacy tools). Middle management often feels threatened. And watch response time: when a customer replies within a minute, the relationship is working.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="night" id="ai">
+  <div class="wrap">
+    <div class="kicker">Part 8 · Agent Day</div>
+    <h2>Building and selling AI products.</h2>
+    <p class="lead">Lessons from founders who built AI agents for banks, lawyers and enterprises.</p>
+    <div class="stats">
+      <div class="stat reveal"><div class="big">4</div><p>people in one year at a banking-AI startup, against an incumbent with 3,000 people and 15 years.</p></div>
+      <div class="stat reveal"><div class="big">7M</div><p>lines of code in that platform, built with a tiny team.</p></div>
+      <div class="stat reveal"><div class="big">$650M</div><p>what Casetext sold to Thomson Reuters for after a 12-year "overnight success".</p></div>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><div class="n">Opportunity</div><h4>Assist &lt; replace &lt; impossible</h4><p>Making a workflow faster is the least valuable. Replacing a role is better. Doing what used to need thousands of people, like reading 100M documents, is best.</p></div>
+      <div class="card reveal"><div class="n">Pricing</div><h4>Price like a hire</h4><p>Don't price like $20-a-month software. Price against the person you replace. One team went from $50 to $500 a month per seat. Start by adding a zero.</p></div>
+      <div class="card reveal"><div class="n">Evals</div><h4>Start at 60%, don't quit</h4><p>Write about 12 human-graded test cases, expect around 60% to pass at first, iterate for two weeks until all pass, scale to 100 tests, and aim for 99% before customers see it.</p></div>
+      <div class="card reveal"><div class="n">Prompts</div><h4>Instructions for a million strangers</h4><p>Write prompts so clearly a million random people would do the same thing. Use code for the deterministic steps and AI only where you need judgment.</p></div>
+      <div class="card reveal"><div class="n">Team</div><h4>Hold off hiring</h4><p>Every hire adds communication tax. One engineer with full context beats a big team. Hire product-minded engineers who talk to customers.</p></div>
+      <div class="card reveal"><div class="n">Discovery</div><h4>Forward deploy</h4><p>Sit next to your customers with their badge on. Watch them work by day, build at night, and demo it in the morning. They start treating you like a teammate.</p></div>
+      <div class="card reveal"><div class="n">Build vs buy</div><h4>Is it differentiating?</h4><p>If an API solves it and it's commodity, buy. If it's core, build. One intern built a call-analysis MVP in two days and it became a core feature.</p></div>
+      <div class="card reveal"><div class="n">Hard times</div><h4>Partner through cuts</h4><p>When a customer slashed software spend, one team moved them to usage-based pricing instead of fighting. Revenue dipped, then grew several times over.</p></div>
+      <div class="card reveal"><div class="n">Enterprise</div><h4>"Startup risk" is a cover</h4><p>Big companies buy from startups when the problem is burning. If they hide behind risk, the product probably isn't important enough yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="soft" id="summit">
+  <div class="wrap">
+    <div class="kicker">Part 9 · YC AI Startup School</div>
+    <h2>Live in the future, then build what's missing.</h2>
+    <p class="lead">Notes from the YC AI summit with Garry Tan, Sam Altman and Jared Kaplan.</p>
+    <div class="grid g3">
+      <div class="card reveal"><div class="n">Garry Tan</div><h4>Build your own future</h4><p>He started at 14, cold-calling businesses to build their websites. "If you want a future, you've got to build it yourself."</p></div>
+      <div class="card reveal"><div class="n">Garry Tan</div><h4>Three forces</h4><p>Models learn something new every month, costs keep collapsing, and distribution runs through social: one post can outperform a Fortune 500 campaign.</p></div>
+      <div class="card reveal"><div class="n">Garry Tan</div><h4>Where to look</h4><p>Tools that make 5-person teams feel like 50, paper-heavy industries like insurance and trade, and software reaching into the physical world.</p></div>
+      <div class="card reveal"><div class="n">Sam Altman</div><h4>Hire builders</h4><p>Smart, driven people with a track record of getting things done. Young and scrappy over senior titles. Look at what they've built, not credentials.</p></div>
+      <div class="card reveal"><div class="n">Sam Altman</div><h4>Skeptics get easier</h4><p>OpenAI was once told it had a zero percent chance. Handling pushback gets easier over time.</p></div>
+      <div class="card reveal"><div class="n">Jared Kaplan</div><h4>Build what doesn't quite work yet</h4><p>Models improve fast, so build for the capability that's almost there. Use AI to help integrate AI.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="long">
+  <div class="wrap">
+    <div class="kicker">Part 10 · The long game</div>
+    <h2>It takes about ten years.</h2>
+    <p class="lead">The part announcements leave out: layoffs, missed quarters, churn and bad press, for a decade. Grit is the job.</p>
+    <div class="grid g3">
+      <div class="card reveal"><div class="n">01</div><h4>Plan for a decade</h4><p>Most great companies take ten years or more. Find a way to make the hard parts challenging, even fun.</p></div>
+      <div class="card reveal"><div class="n">02</div><h4>Don't sell out of fear</h4><p>One partner sold his company while it was growing fast because he feared the growth would stop. If you don't understand your growth, stay and find out why.</p></div>
+      <div class="card reveal"><div class="n">03</div><h4>Choose investors carefully</h4><p>Board members are hard to remove. Pick the one you want beside you in your worst month, not the highest valuation.</p></div>
+      <div class="card reveal"><div class="n">04</div><h4>Pay yourself enough</h4><p>After you raise, cover rent and basic costs so money stress doesn't steal your focus. Comfort that removes stress helps; comfort that removes hunger doesn't.</p></div>
+      <div class="card reveal"><div class="n">05</div><h4>Stay in the product</h4><p>The CEO is the chief product officer. Delegating too much too fast is how founders lose their own company.</p></div>
+      <div class="card reveal"><div class="n">06</div><h4>One use case, deeply</h4><p>Master one workflow so completely customers can't imagine going back. Then expand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- cheat sheet -->
 <section class="soft" id="reference">
   <div class="wrap">
     <div class="kicker">Cheat sheet</div>
-    <h2>Fifteen things that matter most.</h2>
+    <h2>Twenty things that matter most.</h2>
     <div class="ref">
       <div>Make friends first. Build with them second.</div>
       <div>Don't wait for permission. Start building now.</div>
@@ -306,34 +458,39 @@
       <div>It's okay to pivot.</div>
       <div>Don't optimize for getting into YC.</div>
       <div>Know who you're selling to.</div>
-      <div>Apply when ready. Hasty isn't urgent.</div>
-      <div>The most common regret: launching too late.</div>
-      <div>Go to your users. Watch them work.</div>
+      <div>Know your numbers cold.</div>
+      <div>The #1 regret: launching too late.</div>
       <div>100 people who love you beat a million who sort of like you.</div>
-      <div>Price to the value you replace.</div>
-      <div>Do one thing deeply before adding another.</div>
-      <div>Hire slowly. Your first ten set the bar.</div>
-      <div>It takes years. Find a way to enjoy the work.</div>
+      <div>Do things that don't scale. Go to your users.</div>
+      <div>Would you hire ten more like them?</div>
+      <div>Never try to win the co-founder argument.</div>
+      <div>No investor meetings until Demo Day.</div>
+      <div>Warm intros and conferences beat cold email.</div>
+      <div>Cold emails: five lines, one pain, one ask.</div>
+      <div>Price against the job you replace.</div>
+      <div>Evals first. 60% is the starting line.</div>
+      <div>Right market beats everything.</div>
+      <div>It takes years. Find a way to enjoy it.</div>
     </div>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <h2 style="margin:0 auto;">Now go build something.</h2>
-    <p class="lead" style="margin-left:auto;margin-right:auto;">I post what I learn as I go. Follow along, and send me what you're building.</p>
+    <h2>Now go build something.</h2>
+    <p class="lead">I post what I learn as I go. Follow along, and send me what you're building.</p>
     <a class="btn" href="https://instagram.com/vatsal.returns" target="_blank" rel="noopener">Follow @vatsal.returns</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>Parts one and two are my own experience and advice. Parts three to five are compiled from public YC batch talks, office hours and founder stories; quotes are paraphrased or attributed to the speaker. Not affiliated with Y Combinator.</p>
+    <p>Parts 1 and 2 are my own experience and advice. Parts 3 to 10 are my personal notes from YC talks, office hours and events I attended, paraphrased; figures are as I noted them and may be approximate. Not affiliated with or endorsed by Y Combinator.</p>
   </div>
 </footer>
 
 <script>
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 </script>
 </body>
