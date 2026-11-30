@@ -156,6 +156,9 @@
   .tier .t { font-size: 13px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: .04em; }
   .tier .price { font-size: 44px; font-weight: 700; letter-spacing: -.035em; margin: 10px 0 2px; }
   .tier .price small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
+  .tier .inr { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .tier.feat .inr { color: #a1a1a6; }
+  .apply-note { margin-top: 22px; text-align: center; font-size: 15px; color: var(--muted); }
   .tier ul { list-style: none; margin: 16px 0 22px; }
   .tier li { font-size: 15px; color: var(--ink-2); padding: 6px 0 6px 22px; position: relative; }
   .tier li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
@@ -203,7 +206,7 @@
     <a class="by-top" href="https://instagram.com/vatsal.returns" target="_blank" rel="noopener">@vatsal.returns</a>
   </div>
   <div class="chap">
-    <a href="#path">My path</a><a href="#interview">Get the interview</a><a href="#apply">Application</a>
+    <a href="#work">Work 1:1</a><a href="#path">My path</a><a href="#interview">Get the interview</a><a href="#apply">Application</a>
     <a href="#chesky">Brian Chesky</a><a href="#altman">Sam Altman</a><a href="#batch">Inside the batch</a>
     <a href="#sales">Sales</a><a href="#ai">Building with AI</a><a href="#summit">AI Summit</a><a href="#long">Long game</a><a href="#reference">Cheat sheet</a>
   </div>
@@ -222,6 +225,7 @@
   </div>
   <p class="note-small">When you connect on LinkedIn, add a note saying you came from the guide.</p>
   <div class="toc">
+    <a href="#work"><span>Selective</span>Work with me 1:1</a>
     <a href="#path"><span>Part 1</span>How I got in at 18</a>
     <a href="#interview"><span>Part 2</span>How to get the interview</a>
     <a href="#chesky"><span>Part 4</span>Brian Chesky's Airbnb story</a>
@@ -245,24 +249,25 @@
     <p class="src">Real comments from my reels.</p>
     <div class="tiers">
       <div class="tier reveal">
-        <div class="t">Quick call</div><div class="price">$25 <small>/ 30 min</small></div>
+        <div class="t">Quick call</div><div class="price">$25 <small>/ 30 min</small></div><div class="inr">(≈ ₹2,100)</div>
         <p>One focused question, answered properly.</p>
         <ul><li>Your YC application or idea, reviewed live</li><li>Internship and cold-outreach strategy</li><li>A clear next step by the end</li></ul>
-        <a class="go" data-link="call30" href="#">Book 30 min</a>
+        <a class="go" data-link="apply" href="#">Apply for a 30-min call</a>
       </div>
       <div class="tier reveal">
-        <div class="t">Deep dive</div><div class="price">$50 <small>/ 60 min</small></div>
+        <div class="t">Deep dive</div><div class="price">$50 <small>/ 60 min</small></div><div class="inr">(≈ ₹4,200)</div>
         <p>Enough time to go through everything.</p>
         <ul><li>Full application or interview prep</li><li>Product, first customers and pricing</li><li>Your path from student to founder</li></ul>
-        <a class="go" data-link="call60" href="#">Book 60 min</a>
+        <a class="go" data-link="apply" href="#">Apply for a 60-min call</a>
       </div>
       <div class="tier feat reveal">
-        <div class="t">1:1 mentorship · by application</div><div class="price">$199 <small>/ month</small></div>
+        <div class="t">1:1 mentorship · by application</div><div class="price">$199 <small>/ month</small></div><div class="inr">(≈ ₹16,800)</div>
         <p>For a few super-ambitious people at a time. I read every application.</p>
         <ul><li>Four weekly 1:1 calls</li><li>Feedback on your application, product and outreach between calls</li><li>Intros when they genuinely make sense</li></ul>
-        <a class="go" data-link="apply" href="#">Apply (2 min)</a>
+        <a class="go" data-link="apply" href="#">Apply for mentorship</a>
       </div>
     </div>
+    <p class="apply-note">No payment now. Every option starts with a 2-minute application. I read each one, and if it's a fit, I'll email you.</p>
   </div>
 </section>
 
@@ -566,9 +571,9 @@
 </footer>
 
 <script>
-  // Booking + application links. The #work section stays hidden until all three are filled in.
-  const LINKS = { call30: "", call60: "", apply: "" };
-  if (LINKS.call30 && LINKS.call60 && LINKS.apply) {
+  // Application form link. The #work section stays hidden until it is filled in.
+  const LINKS = { apply: "https://docs.google.com/forms/d/e/1FAIpQLSdmaQScrkECIkDbiZ4y0l344uMLmuRCk5LXmAJP9b4whnk5gQ/viewform" };
+  if (LINKS.apply) {
     document.querySelectorAll('[data-link]').forEach((a) => { a.href = LINKS[a.dataset.link]; a.target = "_blank"; a.rel = "noopener"; });
     document.getElementById('work').hidden = false;
   }
