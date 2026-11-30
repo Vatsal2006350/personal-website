@@ -132,6 +132,38 @@
   footer { border-top: 1px solid var(--line); padding: 26px 0 calc(40px + env(safe-area-inset-bottom)); font-size: 12px; }
   footer p { color: var(--muted); max-width: 720px; line-height: 1.5; font-size: 12px; }
 
+
+  /* exclusive + connect */
+  .private { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+             background: var(--soft); border-radius: 980px; padding: 7px 14px; margin-bottom: 18px; }
+  .private i { width: 8px; height: 8px; border-radius: 50%; background: #30d158; display: inline-block; }
+  .connect { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .connect a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none;
+               padding: 11px 18px; border-radius: 980px; background: var(--ink); color: #fff; }
+  .connect a.alt { background: var(--soft); color: var(--ink); }
+  .connect svg { width: 16px; height: 16px; fill: currentColor; }
+  .note-small { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+  /* work with me */
+  .wall { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .wall span { font-size: 14px; background: var(--white); color: var(--ink-2); padding: 9px 13px; border-radius: 16px 16px 16px 4px;
+               box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+  .wall span b { color: var(--ink); font-weight: 600; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+  .tier { background: var(--white); border-radius: 24px; padding: 28px 26px; display: flex; flex-direction: column; }
+  .tier.feat { background: var(--ink); color: #f5f5f7; }
+  .tier.feat p, .tier.feat li { color: #c7c7cc; }
+  .tier .t { font-size: 13px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: .04em; }
+  .tier .price { font-size: 44px; font-weight: 700; letter-spacing: -.035em; margin: 10px 0 2px; }
+  .tier .price small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
+  .tier ul { list-style: none; margin: 16px 0 22px; }
+  .tier li { font-size: 15px; color: var(--ink-2); padding: 6px 0 6px 22px; position: relative; }
+  .tier li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+  .tier .go { margin-top: auto; display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 16px;
+              padding: 13px; border-radius: 980px; background: var(--orange); color: #fff; }
+  .tier.feat .go { background: #fff; color: var(--ink); }
+  @media (max-width: 860px) { .tiers { grid-template-columns: 1fr; } }
+
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
@@ -178,10 +210,17 @@
 </nav>
 
 <header class="hero wrap" id="top">
-  <div class="eyebrow">For everyone who commented</div>
+  <div class="private"><i></i>Private link · only for people who commented</div>
   <h1>The YC Field Guide.</h1>
-  <p class="sub">How I got into Y Combinator at 18, how to actually get the interview, and everything I took notes on inside the batch.</p>
-  <div class="by">by <b>Vatsal Shah</b> · <a href="https://instagram.com/vatsal.returns" target="_blank" rel="noopener">@vatsal.returns</a></div>
+  <p class="sub">How I got into Y Combinator at 18, how to actually get the interview, and everything I took notes on inside the batch. This page isn't listed anywhere; you're here because you commented.</p>
+  <div class="by">by <b>Vatsal Shah</b> · YC founder at 18 · University of Michigan</div>
+  <div class="connect">
+    <a href="https://www.linkedin.com/in/vatsal-shah-a7a0b1255/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg>Connect on LinkedIn</a>
+    <a class="alt" href="https://instagram.com/vatsal.returns" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" style="fill:currentColor;stroke:none"/></svg>@vatsal.returns</a>
+    <a class="alt" href="https://www.vatsalshah.me" target="_blank" rel="noopener">vatsalshah.me</a>
+    <a class="alt" href="https://github.com/Vatsal2006350" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="note-small">When you connect on LinkedIn, add a note saying you came from the guide.</p>
   <div class="toc">
     <a href="#path"><span>Part 1</span>How I got in at 18</a>
     <a href="#interview"><span>Part 2</span>How to get the interview</a>
@@ -189,6 +228,43 @@
     <a href="#altman"><span>Part 5</span>Sam Altman's talk</a>
   </div>
 </header>
+
+<!-- work with me: hidden until the booking + application links exist -->
+<section class="soft" id="work" hidden>
+  <div class="wrap">
+    <div class="kicker">Work with me 1:1</div>
+    <h2>I can't reply to everyone. This is how I help one-on-one.</h2>
+    <p class="lead">One reel got 184 comments. Another got 110 people asking for this guide. My DMs look like this every day, and I can't give each person real attention there.</p>
+    <div class="wall reveal">
+      <span>Help brother 😭</span><span>Vatsal help me too please 🙌</span><span>Hey! How can i connect with you</span>
+      <span>Check my DM sir</span><span>Bro how to do?</span><span><b>YC</b></span><span><b>YC</b></span><span><b>YC</b></span>
+      <span>How and where can I find ppls who build apps how can I found my team ?</span><span>is this my sign? I just applied to YC</span>
+      <span>Bro before interview tell me about application… if application is not accepted how we will go to interview? 😭</span>
+      <span><b>YC</b></span><span>what do you do bro</span><span><b>YC</b></span>
+    </div>
+    <p class="src">Real comments from my reels.</p>
+    <div class="tiers">
+      <div class="tier reveal">
+        <div class="t">Quick call</div><div class="price">$25 <small>/ 30 min</small></div>
+        <p>One focused question, answered properly.</p>
+        <ul><li>Your YC application or idea, reviewed live</li><li>Internship and cold-outreach strategy</li><li>A clear next step by the end</li></ul>
+        <a class="go" data-link="call30" href="#">Book 30 min</a>
+      </div>
+      <div class="tier reveal">
+        <div class="t">Deep dive</div><div class="price">$50 <small>/ 60 min</small></div>
+        <p>Enough time to go through everything.</p>
+        <ul><li>Full application or interview prep</li><li>Product, first customers and pricing</li><li>Your path from student to founder</li></ul>
+        <a class="go" data-link="call60" href="#">Book 60 min</a>
+      </div>
+      <div class="tier feat reveal">
+        <div class="t">1:1 mentorship · by application</div><div class="price">$199 <small>/ month</small></div>
+        <p>For a few super-ambitious people at a time. I read every application.</p>
+        <ul><li>Four weekly 1:1 calls</li><li>Feedback on your application, product and outreach between calls</li><li>Intros when they genuinely make sense</li></ul>
+        <a class="go" data-link="apply" href="#">Apply (2 min)</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- 1 -->
 <section class="soft" id="path">
@@ -490,6 +566,12 @@
 </footer>
 
 <script>
+  // Booking + application links. The #work section stays hidden until all three are filled in.
+  const LINKS = { call30: "", call60: "", apply: "" };
+  if (LINKS.call30 && LINKS.call60 && LINKS.apply) {
+    document.querySelectorAll('[data-link]').forEach((a) => { a.href = LINKS[a.dataset.link]; a.target = "_blank"; a.rel = "noopener"; });
+    document.getElementById('work').hidden = false;
+  }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 </script>
