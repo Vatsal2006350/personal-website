@@ -233,8 +233,7 @@
   </div>
 </header>
 
-<!-- work with me: hidden until the booking + application links exist -->
-<section class="soft" id="work" hidden>
+<section class="soft" id="work">
   <div class="wrap">
     <div class="kicker">Work with me 1:1</div>
     <h2>I can't reply to everyone. This is how I help one-on-one.</h2>
@@ -571,11 +570,10 @@
 </footer>
 
 <script>
-  // Application form link. The #work section stays hidden until it is filled in.
+  // Application form link for the work-with-me options on this guide.
   const LINKS = { apply: "https://docs.google.com/forms/d/e/1FAIpQLSdmaQScrkECIkDbiZ4y0l344uMLmuRCk5LXmAJP9b4whnk5gQ/viewform" };
   if (LINKS.apply) {
     document.querySelectorAll('[data-link]').forEach((a) => { a.href = LINKS[a.dataset.link]; a.target = "_blank"; a.rel = "noopener"; });
-    document.getElementById('work').hidden = false;
   }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
